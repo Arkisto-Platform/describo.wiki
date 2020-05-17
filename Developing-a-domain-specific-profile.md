@@ -1,3 +1,1 @@
-# Developing a domain specific profile
-
 Describo comes with a pre-defined, so called default profile that anyone can use to get started describing their research data. However, if you find that your domain requires properties not defined in the default or you want to limit incoming data to controlled vocabularies then you should consider developing your own profile. This document explains how to do that.
