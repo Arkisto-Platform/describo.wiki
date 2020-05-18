@@ -1,1 +1,1 @@
-# About this application
+This application is the brain child of Dr Peter Sefton - eResearch Manager at UTS.
