@@ -10,6 +10,8 @@ If you want to update the site do the following
 > cd github-pages
 > npm run serve
 
+// open up http://localhost:8080 in your browser
+
 // update the site content
 
 ```
