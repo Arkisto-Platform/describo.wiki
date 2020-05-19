@@ -109,9 +109,9 @@ data we can pre-generate language information from authoritative sources and mak
 
 # Input Definition
 
-Definining the inputs for a profile item or a type definition is described on the page [Input Definition](./input-definition)
+Definining the inputs for a profile item or a type definition is described on the page [Input Definition](./dsp-input-definition)
 
 
 # Data Packs
 
-Creating a data pack is described on the page [Data Packs](./data-packs)
+Creating a data pack is described on the page [Data Packs](./dsp-data-packs)
