@@ -22,15 +22,15 @@ The basic structure of the profile is as follows:
     metadata: {
         name: {A descriptive name for this profile},
         version: {the version of this profile - it can be anything that makes sense to your community},
-        items: {
+    },
+    items: {
 
-        },
-        typeDefinitions: {
+    },
+    typeDefinitions: {
 
-        },
-        enabledCoreTypes: [],
-        dataPacks: []
-    }
+    },
+    enabledCoreTypes: [],
+    dataPacks: []
 }
 ```
 
@@ -40,7 +40,7 @@ The `items` section is an object which defines what can be described. If your do
 
 ```
 {
-    metadata: { ... },
+    ...
     items: {
         Object: {
             metadata: {
@@ -57,8 +57,7 @@ The `items` section is an object which defines what can be described. If your do
 
         }
     }
-    typeDefintions: { ... },
-    enabledCoreTypes: [ ... ]
+    ...
 }
 ```
 
