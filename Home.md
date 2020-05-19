@@ -5,4 +5,5 @@ RO-Crate is a community effort to establish a lightweight approach to packaging 
 An RO-Crate is a structured archive of all the items that contributed to the research outcome, including their identifiers, provenance, relations and annotations.
 
 - [Developing a domain specific profile](./dsp-index)
-- [Building a release]('./../build-a-release)
+- [Building a release](./build-a-release)
+- [Updating the github pages site](./updating-github-pages)
