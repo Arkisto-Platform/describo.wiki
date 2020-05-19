@@ -1,10 +1,11 @@
 - [Profile Structure](#profile-structure)
   - [items](#items)
   - [typeDefinitions](#typedefinitions)
+    - [Overriding inbuilt core types](#overriding-inbuilt-core-types)
+    - [Selection from defined vocabularies](#selection-from-defined-vocabularies)
   - [enabledCoreTypes](#enabledcoretypes)
   - [dataPacks](#datapacks)
 - [Input Definition](#input-definition)
-  - [Collecting simple text](#collecting-simple-text)
 - [Data Packs](#data-packs)
 
 Describo comes with a pre-defined, so called `default` profile that anyone can use to get started describing their research data. However, if you find that your domain requires properties not defined in the default or you want to limit incoming data to controlled vocabularies then you should consider developing your own profile. This document explains how to do that.
@@ -12,7 +13,7 @@ Describo comes with a pre-defined, so called `default` profile that anyone can u
 
 # Profile Structure
 
-A describo profile is a simple JSON document that tells Describo how to behave. Describo comes with two profiles in built - the [default](https://github.com/UTS-eResearch/describo/blob/master/src/components/profiles/default/index.js) profile and the [PARADISEC](https://github.com/UTS-eResearch/describo/blob/master/src/components/profiles/paradisec.describo.profile.json) profile - that can be viewed along with this documentation.
+A describo profile is a simple JSON document that tells Describo how to behave. Describo comes with two profiles built in - the [default](https://github.com/UTS-eResearch/describo/blob/master/src/components/profiles/default/index.js) profile and the [PARADISEC](https://github.com/UTS-eResearch/describo/blob/master/src/components/profiles/paradisec.describo.profile.json) profile - that can be viewed along with this documentation.
 
 The basic structure of the profile is as follows:
 
@@ -63,18 +64,28 @@ The `items` section is an object which defines what can be described. If your do
 
 Each item must have `metadata` and `inputs` properties. 
 * The metadata property must be an object with two properties: `about` and `allowAdditionalProperties`. 
-  * about: this should be a short description explaining this item
-  * allowAdditionalProperties: Boolean true or false. When loading an ro-crate into Describo, if it contains properties that are not defined in this profile they will be included (true) or excluded (false) based on the value of this property. This is a way to ensure that Describo only considers the properties described in the profile and not others it may encounter when loading a pre-existing ro-crate.
+  * `about`: this should be a short description explaining this item
+  * `allowAdditionalProperties`: Boolean true or false. When loading an ro-crate into Describo, if it contains properties that are not defined in this profile they will be included (true) or excluded (false) based on the value of this property. This is a way to ensure that Describo only considers the properties described in the profile and not others it may encounter when loading a pre-existing ro-crate.
 
 * The input property must be an array of objects where each object describes one property of the profile. This is documented in detail in the section [Input Definition](#input-definition).
 
 ## typeDefinitions
 
-The `typeDefinitions` section allows the writer of the profile to define data types that are not part of the Describo default bundle. The keys of this section should correspond to a core schema.org type (capital Type entity like Person or Organization) and it must be an object with properties `metadata` and `inputs`. 
+The `typeDefinitions` section allows the writer of the profile to define data types that are not part of the Describo default bundle. The keys of this section should correspond to a core schema.org entity type (e.g. Person or Organization) and it must be an object with properties `metadata` and `inputs`. 
 
-The metadata property is an object has with one property `allowAdditionalTypes` that has the same meaning as previously defined.
+The metadata property is an object with one property `allowAdditionalTypes` that has the same meaning as previously defined.
 
 The inputs property is an array of objects where each object describes one property of the profile.
+
+### Overriding inbuilt core types
+
+In some instances you may wish to provide your own type definition that overrides an inbuilt core entity type like Person. Providing a Person entry in your typeDefinitions object will result in Describo using that Person definition in preference to the inbuilt definition. In this way, you can define the properties for a type that are sensible for your domain if the inbuilt type is not appropriate.
+
+### Selection from defined vocabularies
+
+If you wish to limit the user to selecting from a defined vocabulary you can provide a type definition without an inputs property and Describo will provide a lookup to the data packs for entries of that type. 
+
+This also works for overriding in built core types. If you don't want users to create specific data type instances but only load them from a pre-defined set then override the type in the typeDefinitions object but don't specify any inputs for it.
 
 ## enabledCoreTypes
 
@@ -96,39 +107,11 @@ the `dataPacks` property must be an array of publically accessible URL's from wh
 JSON-LD objects for use with the profile. For example, rather than having users define their own language
 data we can pre-generate language information from authoritative sources and make them accessible to the user via a data pack. The section [Data Packs](#data-packs) describes this in more detail.
 
- # Input Definition
+# Input Definition
 
- Perhaps the most important section for both `items` and `typeDefinitions` this is where you define what you want to describe and the type of data that should be collected.
+Definining the inputs for a profile item or a type definition is described on the page [Input Definition](./input-definition)
 
- ## Collecting simple text
-
- Following is an example input definition that collects a string of text from the user.
-
- ```
-  {
-      // the schema.org property to write this data against
-      property: "name",
-
-      // the label to display - otherwise the last element of property is shown
-      label: "Name",
-
-      // the type of element: one of the core types 
-      "@type": "Text",
-
-      // whether this element is required - used by strict
-      required: true,
-
-      // whether Describo should collect multiple entries for this property
-      multiple: false,
-
-      // some help text for your users to understand what is required
-      help: "A name for this crate.",
-
-      // the group this property belongs to - determines whether the property is always visible
-      group: "important",
-  },
- ```
 
 # Data Packs
 
-not yet written
+Creating a data pack is described on the page [Data Packs](./data-packs)
