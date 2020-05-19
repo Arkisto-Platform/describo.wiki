@@ -1,25 +1,31 @@
+- [Requirements](#requirements)
 - [Building and publishing a complete release](#building-and-publishing-a-complete-release)
 - [Building a release for local testing of the bundle](#building-a-release-for-local-testing-of-the-bundle)
 - [Building a Linux release](#building-a-linux-release)
 - [Building MacOS releases](#building-macos-releases)
-  - [Requirements](#requirements)
+  - [Requirements](#requirements-1)
   - [DO THIS FIRST](#do-this-first)
 - [Building Windows releases](#building-windows-releases)
 - [Code signing](#code-signing)
 
+
+# Requirements
+
+In order to build a release for Windows, Mac and Linux you will need:
+* to run the build on a Mac - you can't build for MacOS anywhere else;
+* docker installed as that's how the Windows build is done;
+* a `Github Personal Access Token` in order to push the release to the release page of the repo;
+* completed the extra steps in the sections [Building MacOS releases - Requirements](#requirements) and [Building MacOS releases - DO THIS FIRST](#do-this-first).
+
 # Building and publishing a complete release
 
-In order to publish a release you will first need a `Github Personal Access Token` in order to push the release to the repo so create one if you don't already have one.
-
-Also, MacOS builds have further requirements so ensure you've read the sections [Requirements](#requirements) and [DO THIS FIRST](#do-this-first).
-
-Then, you can do `./publish.sh`. This will:
+To build a release for all platforms run from the root of the repo `./bin/publish.sh`. This will:
 
 - ask you for your apple developer id, app specific password for describo and github personal access token. 
 - ask if you want to bump the major, minor, patch numbers
 - build the 3 distributables and publish each release to the `releases` page of the repository
 
-Once the release is published you then need to verify the draft and release it from the releases page.
+Once the release is published you then need to verify the draft and release it from the releases page of the describo github repository.
 
 
 # Building a release for local testing of the bundle
