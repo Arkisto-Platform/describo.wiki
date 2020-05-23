@@ -7,12 +7,15 @@
     - [Date](#date)
     - [Select](#select)
     - [Complex Types](#complex-types)
+  - [Extending to external vocabularies](#extending-to-external-vocabularies)
+    - [Using properties from an existing ontology](#using-properties-from-an-existing-ontology)
+    - [Defining your own properties](#defining-your-own-properties)
 
  # Input Definition
 
  Perhaps the most important section for both `items` and `typeDefinitions` this is where you define what you want to describe and the type of data that should be collected.
 
- ## Example input definition
+## Example input definition
 
  Following is an example input definition that collects a string of text from the user.
 
@@ -133,3 +136,47 @@ You can state that an input should be a schema.org entity like Person or Organiz
     "@type": [ "TextArea", "Person" ],
 },
 ```
+
+## Extending to external vocabularies
+
+You might find that you can't describe your data using on schema.org entities and properties. In that case, you can easily extend your profile with external vocabularies. There are two ways to do this - using propertes from an existing ontology or defining your own properties.
+
+### Using properties from an existing ontology
+
+Let's say you're documenting a dataset about cows and you need to describe a property that is defined in an external ontology - let's make one up: `https://cow.ontologies.com/current/properties.html`. Further, let's say we need the property `pattern` from that ontology which is defined at `https://cow.ontologies.com/current/properties.html#pattern` . In order to use this property in your input all you need to do is reference it!:
+
+```
+ {
+    // the schema.org property to write this data against
+    property: "https://cow.ontologies.com/current/properties.html#pattern",
+
+    ... the rest of the input definition as described above ...
+  },
+```
+
+When you save the crate describo will ensure that the property definition is put into the context to produce a valid JSON-LD object.
+
+### Defining your own properties
+
+Likewise you can define your own properties if you really need to (but try to use existing ontologies where possible!).
+
+Following is the definition of a profile input called `orthographicNotes`:
+```
+{
+    "property": "orthographicNotes",
+    "@type": "TextArea",
+    "multiple": false,
+    "group": "important",
+    "definition": {
+        "@id": "_:orthographicNotes",
+        "@type": "Property",
+        "name": "orthographicNotes",
+        "description": "something or other about data"
+    }
+},
+```
+
+The profile entry is as described above with one extra property: `definition`. This definition object must conform to the following requirements:
+* It must have an @id property which matches the pattern: _:{name of property}.
+* It must have an @type property = 'Property'
+* It must have `name` and `description` properties where the name = {name of property} and description is the documentation for that property; ie what it means and the type of data expected.
