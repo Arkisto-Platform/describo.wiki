@@ -139,7 +139,7 @@ You can state that an input should be a schema.org entity like Person or Organiz
 
 ## Extending to external vocabularies
 
-You might find that you can't describe your data using on schema.org entities and properties. In that case, you can easily extend your profile with external vocabularies. There are two ways to do this - using propertes from an existing ontology or defining your own properties.
+You might find that you can't describe your data using only schema.org properties. In that case, you can easily extend your profile with external vocabularies. There are two ways to do this - using properties from an existing ontology or defining your own properties.
 
 ### Using properties from an existing ontology
 
