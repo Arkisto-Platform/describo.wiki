@@ -11,48 +11,48 @@
     - [Using properties from an existing ontology](#using-properties-from-an-existing-ontology)
     - [Defining your own properties](#defining-your-own-properties)
 
- # Input Definition
+# Input Definition
 
- Perhaps the most important section for both `items` and `typeDefinitions` this is where you define what you want to describe and the type of data that should be collected.
+Perhaps the most important section for both `items` and `typeDefinitions` this is where you define what you want to describe and the type of data that should be collected.
 
 ## Example input definition
 
- Following is an example input definition that collects a string of text from the user.
+Following is an example input definition that collects a string of text from the user.
 
- ```
-  {
-      // the schema.org property to write this data against
-      property: "name",
+```
+ {
+     // the schema.org property to write this data against
+     property: "name",
 
-      // the label to display - otherwise the last element of property is shown
-      label: "Name",
+     // the label to display - otherwise the last element of property is shown
+     label: "Name",
 
-      // the type of element: one of the core types 
-      "@type": "Text",
+     // the type of element: one of the core types
+     "@type": "Text",
 
-      // whether this element is required - used by strict
-      required: true,
+     // whether this element is required - used by strict
+     required: true,
 
-      // whether Describo should collect multiple entries for this property
-      multiple: false,
+     // whether Describo should collect multiple entries for this property
+     multiple: false,
 
-      // some help text for your users to understand what is required
-      help: "A name for this crate.",
+     // some help text for your users to understand what is required
+     help: "A name for this crate.",
 
-      // the group this property belongs to - determines whether the property is always visible
-      group: "important",
-  },
- ```
+     // the group this property belongs to - determines whether the property is always visible
+     group: "important",
+ },
+```
 
+The common properties are as follows:
 
- The common properties are as follows:
- * 'property' (`MANDATORY`): this can be a simple property like name which is assumed to be https://schema.org/name or a fully qualified name like https://my.domain/ontology/propertyName.
-* label: (OPTIONAL): a label to display instead of the property name.
-* @type: (`MANDATORY`): the type of data that should be collected for this property.
-* required: (OPTIONAL): Boolen - true | false; whether this field requires data. This tells Describo to highlight the field with a red background when there is no data. This does not stop the user from creating the crate. Rather, it's a visual cue to remind them that some data is required.
-* multiple: (`MANDATORY`): Boolean - true | false; whether Describo should collect an array of items of this type. If not set it default to `true`.
-* help: (OPTIONAL): some text to help the user understand what is required of them
-* group: (OPTIONAL): Value - 'important' or not defined; any given schema.org type can have many potential properties. This is a way to specify which of those are important so they are alway visible instead only being available when the users presses the 'show additional properties' button.
+-   'property' (`MANDATORY`): this can be a simple property like `name` which is assumed to be https://schema.org/name or a fully qualified name like https://my.domain/ontology/propertyName.
+-   label: (OPTIONAL): a label to display instead of the property name.
+-   @type: (`MANDATORY`): the type of data that should be collected for this property.
+-   required: (OPTIONAL): Boolen - true | false; whether this field requires data. This tells Describo to highlight the field with a red background when there is no data. This does not stop the user from creating the crate. Rather, it's a visual cue to remind them that some data is required.
+-   multiple: (`MANDATORY`): Boolean - true | false; whether Describo should collect an array of items of this type. If not set it default to `true`.
+-   help: (OPTIONAL): some text to help the user understand what is required of them
+-   group: (OPTIONAL): Value - 'important' or not defined; any given schema.org type can have many potential properties. This is a way to specify which of those are important so they are alway visible instead only being available when the users presses the 'show additional properties' button.
 
 ## Input definition types
 
@@ -64,6 +64,7 @@ The set of complex types is all of those @ [https://github.com/UTS-eResearch/des
 ### Text
 
 To collect a string of data from the user set '@type' = 'Text' as follows:
+
 ```
 {
     property: "description",
@@ -74,6 +75,7 @@ To collect a string of data from the user set '@type' = 'Text' as follows:
 ### TextArea
 
 To display a textarea to the user set '@type' = 'TextArea' as follows:
+
 ```
 {
     property: "description",
@@ -161,6 +163,7 @@ When you save the crate describo will ensure that the property definition is put
 Likewise you can define your own properties if you really need to (but try to use existing ontologies where possible!).
 
 Following is the definition of a profile input called `orthographicNotes`:
+
 ```
 {
     "property": "orthographicNotes",
@@ -177,6 +180,7 @@ Following is the definition of a profile input called `orthographicNotes`:
 ```
 
 The profile entry is as described above with one extra property: `definition`. This definition object must conform to the following requirements:
-* It must have an @id property which matches the pattern: _:{name of property}.
-* It must have an @type property = 'Property'
-* It must have `name` and `description` properties where the name = {name of property} and description is the documentation for that property; ie what it means and the type of data expected.
+
+-   It must have an @id property which matches the pattern: \_:{name of property}.
+-   It must have an @type property = 'Property'
+-   It must have `name` and `description` properties where the name = {name of property} and description is the documentation for that property; ie what it means and the type of data expected.
